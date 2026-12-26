@@ -53,6 +53,9 @@ label{display:block;color:var(--matt);margin-bottom:4px}
 .schatten{position:absolute;left:0;top:104px;width:120px;height:26px;border-radius:50%;background:#0b1a2255;filter:blur(6px);animation:sch 1.5s both}@keyframes sch{0%{transform:translate(-420px,40px) scale(.5);opacity:0}28%{transform:translate(-230px,30px);opacity:1}46%{transform:translate(-120px,20px) scale(.6);opacity:.5}64%{transform:translate(-40px,14px)}100%{transform:none;opacity:1}}
 .mengen{grid-template-columns:repeat(4,1fr)}.mengen .knopf{flex-direction:column;justify-content:center;gap:0;font-size:24px;font-weight:800;min-height:62px;padding:6px}.mengen small{font-size:14px;font-weight:400}.mengen small:empty{display:none}
 [data-k=ende]{position:sticky;bottom:6px;z-index:1}
+.waehl .knopf{min-height:70px}.stufe{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;text-align:center;font-size:20px;margin-top:-8px}.stufe .knopf{text-align:center;font-size:26px;font-weight:800;padding:4px}
+.tausch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tausch>div{background:#fff8e6;color:#2b2115;border-radius:12px;padding:10px;display:grid;justify-items:center;gap:4px}.tausch b{font-size:20px}
+.antw{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--tief2);border-radius:10px;padding:8px 12px}.antw>span{flex:1 1 150px}.antw .knopf{min-height:46px;padding:6px 14px}.antw small{color:var(--matt)}
 .puls{animation:puls .8s;display:inline-block}@keyframes puls{40%{transform:scale(1.35);color:var(--gold)}}
 .sp.dran .port{animation:huepf .7s ease-in-out infinite alternate}
 .knopf,.karte{transition:transform .12s,background .15s}.knopf:active,.karte:active{transform:scale(.96)}
@@ -91,6 +94,7 @@ dialog li{margin-bottom:8px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="iFisch" viewBox="0 0 24 24"><path d="M1 12q8 -9 16 -1l6 -5v13l-6 -5q-8 8 -16 -2z" fill="#4f9fd0" stroke="#17445f" stroke-width="1.4" stroke-linejoin="round"/><circle cx="6.5" cy="11" r="1.3" fill="#17445f"/><path d="M10 8q3 4 0 8" fill="none" stroke="#17445f" stroke-width="1.2"/></symbol>
 <symbol id="iKorn" viewBox="0 0 24 24"><path d="M12 23v-13" stroke="#8a6410" stroke-width="1.8"/><g fill="#f0b92e" stroke="#8a6410" stroke-width="1"><ellipse cx="12" cy="4.5" rx="2.4" ry="4"/><ellipse cx="8" cy="9" rx="2.2" ry="3.8" transform="rotate(-32 8 9)"/><ellipse cx="16" cy="9" rx="2.2" ry="3.8" transform="rotate(32 16 9)"/><ellipse cx="8" cy="15" rx="2.2" ry="3.8" transform="rotate(-32 8 15)"/><ellipse cx="16" cy="15" rx="2.2" ry="3.8" transform="rotate(32 16 15)"/></g></symbol>
+<symbol id="iMünzen" viewBox="0 0 24 24"><circle cx="14" cy="15" r="7.5" fill="#e0a030" stroke="#6b4310" stroke-width="1.4"/><circle cx="10" cy="10" r="8" fill="#ffd34d" stroke="#6b4310" stroke-width="1.4"/><circle cx="10" cy="10" r="4.6" fill="none" stroke="#b97a10" stroke-width="1.4"/></symbol>
 <symbol id="iHolz" viewBox="0 0 24 24"><g stroke="#4a2c14" stroke-width="1.3"><path d="M7 3h13v8h-13z" fill="#a86f3c"/><circle cx="7" cy="7" r="4" fill="#ecc890"/><path d="M5 13h15v8h-15z" fill="#93592c"/><circle cx="5" cy="17" r="4" fill="#ecc890"/><circle cx="5" cy="17" r="1.6" fill="none"/><circle cx="7" cy="7" r="1.6" fill="none"/></g></symbol></defs></svg>
 <div id="start"></div>
 <div id="spiel" hidden><div id="karte"><div id="zeit"></div><div id="welt"><svg id="landS" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet"></svg><svg id="svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet"><g id="ebene"></g></svg></div><canvas id="wetter"></canvas><div id="auftritt" aria-hidden="true"></div></div><div id="seite"></div></div>
@@ -102,6 +106,8 @@ dialog li{margin-bottom:8px}
 <li><b>Winter:</b> Jedes Dorf braucht einen Fisch oder ein Korn. Fehlt das Essen, verlierst du Ansehen.</li>
 <li><b>Boote</b> fahren vier Orte pro Jahreszeit flussabwärts bis zum Hafen und verkaufen dort. Je mehr verkauft wird, desto tiefer fällt der Preis.</li>
 <li><b>Mehr Waren:</b> Ein Betrieb liefert jede Jahreszeit eine Ware, in großen Dörfern zwei. Du kannst Waren sammeln oder am Hafen kaufen.</li>
+<li><b>Handel:</b> Biete allen einen Tausch an, bis zu dreimal pro Zug und ohne Aktion. Jeder nimmt an oder lehnt ab, und du suchst dir aus, mit wem du tauschst.</li>
+<li><b>Glücksfund:</b> Beim Sammeln finden deine Leute manchmal eine Überraschung.</li>
 <li><b>Dorffest:</b> Einmal im Jahr bringt es 4 Ansehen.</li>
 <li><b>Brücken:</b> Fährt ein fremdes Boot unter deiner Brücke durch, zahlt es dir zwei Münzen Zoll. Deine eigenen Boote fahren umsonst.</li>
 <li><b>Hochwasser</b> kündigt sich im Sommer an und kommt im Frühling. Reicht der gemeinsame Damm nicht, verlieren die Dörfer im roten Bereich Waren und Brücken.</li>
@@ -150,8 +156,19 @@ function ziele(s,p,art){const P=s.P[p],eig=doerfer(s,p);
  if(art=='damm')return s.flut&&s.flut.damm<s.flut.st&&hat(P,KOSTEN.damm())?[-1]:[];
  return[]}
 const tempo=P=>P.c==0?6:4,dauer=(s,i,p)=>Math.ceil((s.N-i)/tempo(s.P[p]));
+const WA=['Fisch','Korn','Holz','Münzen'],stand=(P,w)=>w==3?P.m:P.g[w],gib=(P,w,n)=>{if(w==3)P.m+=n;else P.g[w]+=n},text=a=>a.n+' '+(a.w==3&&a.n==1?'Münze':WA[a.w]);
+const FUNDE=[{t:'5 Münzen gefunden',k:'Sie lagen unter einer alten Wurzel.',g:28,f:P=>{P.m+=5}},{t:'3 Waren extra',k:'Ein verlassenes Lager am Waldrand.',g:22,f:(P,s,w)=>{P.g[w]+=3}},{t:'Ein Krug mit 9 Münzen',k:'Was für ein Glück!',g:9,f:P=>{P.m+=9}},{t:'Ein Wanderer hilft mit',k:'Du bekommst eine Aktion dazu.',g:17,f:(P,s)=>{s.akt++}},{t:'Ein Sänger lobt dein Dorf',k:'Das bringt dir 1 Ansehen.',g:16,f:P=>{P.a+=1}},{t:'Dein Begleiter ist zurück',k:'Du kannst ihn noch einmal rufen.',g:8,f:P=>{if(P.tn)P.m+=5;P.tn=1}}];
+function finde(s,P,p,w){if(zuf(s)>=.3)return;let x=zuf(s)*100,i=0;while(i<FUNDE.length-1&&(x-=FUNDE[i].g)>=0)i++;FUNDE[i].f(P,s,w);s.fund={p,i,nr:(s.fund?s.fund.nr:0)+1};sage(s,P.name+': '+FUNDE[i].t+'!')}
+/* Handel: ein Angebot an alle, der Anbieter waehlt den Partner */
+const partner=(s,i)=>{const h=s.handel;return!!h&&h.ant[i]===true&&stand(s.P[i],h.f.w)>=h.f.n&&stand(s.P[h.von],h.g.w)>=h.g.n};
+function antworte(s,i,ja){const h=s.handel;if(!h||i==h.von||!s.P[i]||h.ant[i]!=null)return false;h.ant[i]=!!ja&&stand(s.P[i],h.f.w)>=h.f.n;s.v++;return true}
+function kiAntwort(s,i){const h=s.handel,W=a=>a.n*(a.w==3?1:preis(s,a.w)),c=Math.max(.1,Math.min(.9,.5+(W(h.g)-W(h.f))*.13));antworte(s,i,zuf(s)<c)}
 function tue(s,p,art,i,w,menge){
  if(dran(s)!==p)return false;const P=s.P[p];
+ if(s.handel){const h=s.handel;if(art=='handelweg'){s.handel=null;s.v++;return true}
+  if(art=='handelmit'&&partner(s,i)){const Q=s.P[i];gib(P,h.g.w,-h.g.n);gib(Q,h.g.w,h.g.n);gib(Q,h.f.w,-h.f.n);gib(P,h.f.w,h.f.n);sage(s,P.name+' tauscht mit '+Q.name+': '+text(h.g)+' gegen '+text(h.f)+'.');s.tausch={a:p,b:i,nr:(s.tausch?s.tausch.nr:0)+1};s.handel=null;s.v++;return true}
+  return false}
+ if(art=='anbieten'){if(s.phase!='spiel'||s.wart||s.hz>2||!i||i.g.w==i.f.w||!(i.g.n>0&&i.f.n>0)||stand(P,i.g.w)<i.g.n)return false;s.hz=(s.hz||0)+1;s.hnr=(s.hnr||0)+1;s.handel={nr:s.hnr,von:p,g:i.g,f:i.f,ant:{}};sage(s,P.name+' bietet '+text(i.g)+' gegen '+text(i.f)+'.');s.v++;return true}
  if(s.wart){if(art!='wurf')return false;const w=zi(s,0,5);s.wart=false;s.wetter=w;sage(s,P.name+' würfelt: '+WETTER[w].n+'.');if(w==3)s.preis=s.preis.map(x=>x+2);if(w==4)s.P.forEach(q=>q.m+=2);zugBeginn(s);s.v++;return true}
  if(art=='wurf')return false;
  if(art=='ende'){if(s.phase!='spiel')return false;naechster(s);s.v++;return true}
@@ -160,7 +177,7 @@ function tue(s,p,art,i,w,menge){
  const o=s.orte[i];
  if(s.phase=='setup'){o.own=p;o.lvl=1;P.a+=2;sage(s,P.name+' gründet das erste Dorf.');s.turn++;if(s.turn==s.P.length){s.phase='spiel';s.turn=0;s.wart=true}s.v++;return true}
  if(art=='boot'){if(!(P.g[w]>0))return false;const mx=lade(s,p,i,w),n=Math.max(1,Math.min(mx,menge||mx));P.g[w]-=n;s.boote.push({id:s.bid++,p,pos:i,w,n});sage(s,P.name+' schickt '+n+' '+WN[w]+' zum Hafen.')}
- else if(art=='sammeln'){if(!(w>=0&&w<3))return false;P.g[w]++;sage(s,P.name+' sammelt 1 '+WN[w]+'.')}
+ else if(art=='sammeln'){if(!(w>=0&&w<3))return false;P.g[w]++;sage(s,P.name+' sammelt 1 '+WN[w]+'.');finde(s,P,p,w)}
  else if(art=='kauf'){const mx=kaufMax(s,p,w),n=Math.min(mx,menge||1);if(!(n>0))return false;const k=n*einkauf(s,w);P.m-=k;P.g[w]+=n;s.preis[w]=Math.min(12,s.preis[w]+n);sage(s,P.name+' kauft '+n+' '+WN[w]+' für '+k+' Münzen.')}
  else{if(art=='betrieb'&&!(w>=0&&w<3))return false;zahle(P,KOSTEN[art](s,p,i));
   if(art=='gruenden'){o.own=p;o.lvl=1;P.a+=2;sage(s,P.name+' gründet ein Dorf.')}
@@ -170,7 +187,7 @@ function tue(s,p,art,i,w,menge){
   if(art=='bruecke'){o.br=true;P.a+=2;sage(s,P.name+' baut eine Brücke.')}
   if(art=='damm'){s.flut.damm+=2;P.a+=1;sage(s,P.name+' hilft am Damm.')}}
  s.akt--;s.v++;return true}
-function zugBeginn(s){const p=dran(s),P=s.P[p],z=s.round%4,eig=doerfer(s,p);s.akt=3;
+function zugBeginn(s){const p=dran(s),P=s.P[p],z=s.round%4,eig=doerfer(s,p);s.akt=3;s.hz=0;
  eig.forEach(i=>{const o=s.orte[i];if(o.be!=null)P.g[o.be]+=o.lvl>2?2:1});
  if(z<3){const n=eig.reduce((a,i)=>a+s.orte[i].y[z]*s.orte[i].lvl+(s.wetter==0?1:0),0)+(z==0&&P.c==3?2:(z==1&&P.c==4)||(z==2&&P.c==5)?3:0);P.g[z]+=n;if(n)sage(s,P.name+' erntet '+n+' '+WN[z]+'.')}
  else{let f=0;eig.slice((P.c==3?1:0)+(s.wetter==0?1:0)).forEach(()=>{const w=P.g[0]>=P.g[1]?0:1;if(P.g[w]>0)P.g[w]--;else f++});if(f){P.a-=f;sage(s,P.name+' hungert im Winter: '+f+' Ansehen weg.')}}
@@ -186,10 +203,12 @@ function naechster(s){s.turn++;
   if(z==0&&s.flut){const f=s.flut;if(f.damm>=f.st)sage(s,'Der Damm hält!');else{sage(s,'Hochwasser! Der Damm war zu niedrig.');for(let i=f.von;i<=f.bis;i++){const o=s.orte[i];o.br=false;if(o.own>=0){const g=s.P[o.own].g;for(let k=0;k<2;k++){const w=g.indexOf(Math.max(...g));if(g[w]>0)g[w]--}}}}s.flut=null}
   s.wart=true;s.akt=0;return}
  zugBeginn(s)}
-function kiSchritt(s){const p=dran(s),P=s.P[p],c=[],rest=runden(s)-1-s.round,eig=doerfer(s,p),z=s.round%4;
+function kiSchritt(s){if(s.handel){const l=s.P.map((q,i)=>i).filter(i=>partner(s,i));return l.length?tue(s,dran(s),'handelmit',l[Math.floor(zuf(s)*l.length)]):tue(s,dran(s),'handelweg')}
+ const p=dran(s),P=s.P[p],c=[],rest=runden(s)-1-s.round,eig=doerfer(s,p),z=s.round%4;
  const wert=i=>{const o=s.orte[i];return o.y[0]+o.y[1]+o.y[2]};
  if(s.phase=='setup'){const l=ziele(s,p,'gruenden').sort((a,b)=>wert(b)-Math.ceil((s.N-b)/4)*.8-wert(a)+Math.ceil((s.N-a)/4)*.8);return tue(s,p,'gruenden',l[0])}
  if(s.wart)return tue(s,p,'wurf');
+ if(!s.hz&&s.phase=='spiel'&&s.P.some(q=>!q.ki)&&zuf(s)<.09){const g=P.g.indexOf(Math.max(...P.g)),f=P.g.indexOf(Math.min(...P.g));if(g!=f&&P.g[g]>3&&s.P.some((q,i)=>i!=p&&!q.ki&&q.g[f]>0)){const n=1+Math.floor(zuf(s)*2);if(tue(s,p,'anbieten',{g:{w:g,n:n+(zuf(s)<.5?1:0)},f:{w:f,n:1}}))return true}}
  ziele(s,p,'gruenden').forEach(i=>c.push([4+(rest>2?wert(i)*.8:0),'gruenden',i]));
  ziele(s,p,'ausbauen').forEach(i=>c.push([5+(rest>2?wert(i)*.6:0),'ausbauen',i]));
  ziele(s,p,'bruecke').forEach(i=>c.push([3+i/s.N*1.5,'bruecke',i]));
@@ -232,6 +251,7 @@ async function raumAuf(code){
  netz=VERMITTLER.map(u=>new Mqtt(u,[thema+'/s',thema+'/j'],empfange,async n=>{zeigeNetz();if(S)n.poste(thema+'/s',await packe(S),true)}))}
 async function empfange(th,b,von){let o;try{o=await entpacke(b)}catch(e){return}
  if(th.endsWith('/s')){if(!S||o.v>S.v){S=o;treibe=false;letzte=Date.now();wahl=null;merke();zeige()}else if(o.v<S.v)von.poste(thema+'/s',await packe(S),true)}
+ else if(o.typ=='antwort'){if(S&&S.handel&&o.nr==S.handel.nr&&leitet()){const i=S.P.findIndex(p=>p.id==o.id);if(i>=0&&antworte(S,i,o.ja))teile()}}
  else if(S&&S.phase=='lobby'&&S.host==ich&&o.id&&!S.P.some(p=>p.id==o.id)&&S.P.length<4){S.P.push({id:String(o.id),name:String(o.name).slice(0,16)||'Gast',c:gut(o.c,6),f:freieFarbe(S.P,o.f),t:gut(o.t,4)});S.v++;teile()}}
 async function teile(){letzte=Date.now();merke();zeige();if(!code)return;const d=await packe(S);netz.forEach(n=>n.poste(thema+'/s',d,true))}
 
@@ -422,6 +442,9 @@ function reagiere(){if(!S||!S.karte){vorher=null;return}const A=vorher,N=S;vorhe
  if(A.flut&&!N.flut&&N.phase!='ende'){if(A.flut.damm>=A.flut.st)auftritt(null,'Der Damm hält!','Alle Dörfer bleiben trocken');else welle(A.flut)}
  if(!A.flut&&N.flut)auftritt(null,'Hochwasser droht','Baut bis zum Frühling einen Damm','warn');
  if(A.flut&&N.flut&&N.flut.damm>A.flut.damm){const m=ortT((N.flut.von+N.flut.bis)/2),[x,y]=pkt(m);schwebe(x,y-20,'Damm +2','','Holz');streue(x,y,20,['#a86f3c','#ecc890'],{v:60,hoch:50,g:200})}
+ if(N.fund&&(!A.fund||A.fund.nr!=N.fund.nr)){const F=FUNDE[N.fund.i],p=N.P[N.fund.p];auftritt(wetterBild(4,110),p.name+': '+F.t,F.k,'tier');doerfer(N,N.fund.p).slice(0,1).forEach(k=>{const[x,y]=ortPos(k);streue(x,y-10,44,['#ffd34d','#fff0b0','#f2a91c'],{v:95,hoch:90,g:190,r:4,d:1.3})})}
+ if(N.handel&&(!A.handel||A.handel.nr!=N.handel.nr)&&(!code||me!=N.handel.von)){const h=N.handel,p=N.P[h.von];auftritt(portrait(p.c,farbe(N,h.von),p.t,84),p.name+' will handeln',text(h.g)+' gegen '+text(h.f),'du')}
+ if(N.tausch&&(!A.tausch||A.tausch.nr!=N.tausch.nr))[N.tausch.a,N.tausch.b].forEach(k=>{const e=doerfer(N,k)[0];if(e!=null){const[x,y]=ortPos(e);streue(x,y-10,24,['#06d6a0','#d8fff2'],{v:70,hoch:60,g:120,r:3.6});schwebe(x,y-56,'Handel!','geld')}});
  N.P.forEach((p,i)=>{if(p.fest&&p.fest!=A.P[i].fest){auftritt(portrait(p.c,farbe(N,i),p.t,110),p.name+' feiert','Dorffest: 4 Ansehen','tier');doerfer(N,i).forEach((k,j)=>{const[x,y]=ortPos(k);streue(x,y-40,34,['#ffd166','#ef476f','#06d6a0','#4cc9f0'],{v:100,hoch:60,g:120,r:3.6,d:1.6,warte:j*.25})})}if(A.P[i].tn&&!p.tn&&p.tn!=null){auftritt(tierBild(p.t,150),TIER[p.t].n,TIER[p.t].k,'tier')}if(p.a<A.P[i].a&&N.phase!='ende'){const k=doerfer(N,i)[0];if(k!=null){const[x,y]=ortPos(k);schwebe(x,y-60,(p.a-A.P[i].a)+' Ansehen','schlecht')}}});
  const wurf=A.wart&&!N.wart&&N.phase=='spiel',vz=wurf&&!schnell?2.1:0;if(wurf)auftritt(wuerfel(N.wetter),WETTER[N.wetter].n,WETTER[N.wetter].k,'wetter');
  if(N.wart&&!A.wart&&d==me&&!N.P[d].ki)auftritt(portrait(N.P[d].c,farbe(N,d),N.P[d].t,84),code?'Du würfelst':N.P[d].name+' würfelt','','du');
@@ -431,9 +454,17 @@ function reagiere(){if(!S||!S.karte){vorher=null;return}const A=vorher,N=S;vorhe
  if(N.phase=='ende'&&A.phase!='ende'){raketen=0;schlange=[];const g=N.P.map((p,i)=>i).sort((a,b)=>N.P[b].a-N.P[a].a||N.P[b].m-N.P[a].m)[0];auftritt(portrait(N.P[g].c,farbe(N,g),N.P[g].t,170),N.P[g].name+' gewinnt!',N.P[g].a+' Ansehen','tier')}}
 function welle(f){auftritt(null,'Hochwasser!','Der Damm war zu niedrig','warn');if(ruhig)return;const k=$('karte');k.classList.remove('beben');void k.offsetWidth;k.classList.add('beben');setTimeout(()=>k.classList.remove('beben'),1900);
  for(let i=0;i<=40;i++){const[x,y]=pkt(ortT(f.von-.6+(f.bis-f.von+1.2)*i/40));for(const s of[-1,1])streue(x,y+s*zf(20,80),7,['#4fa3c4','#d9f1f9','#2b7ea3'],{v:55,hoch:55,g:130,r:9,d:1.3,b:14,h:20,warte:i*.035})}}
+/* Wer das Angebot macht (oder den Computer steuert), sammelt die Antworten ein */
+const leitet=()=>!code||(S.P[S.handel.von].ki?treibe:S.P[S.handel.von].id==ich);
+let meine=null,handelSeit=0,handelNr=0;
+setInterval(async()=>{if(!S||!S.handel){meine=null;return}const h=S.handel;if(handelNr!=h.nr){handelNr=h.nr;handelSeit=Date.now()}
+ if(code&&meine&&meine.nr==h.nr&&h.ant[seat()]==null){if(leitet()){if(antworte(S,seat(),meine.ja))teile()}else{const d=await packe({typ:'antwort',id:ich,nr:h.nr,ja:meine.ja});netz.forEach(n=>n.poste(thema+'/j',d,false))}}
+ if(!leitet())return;const t=Date.now()-handelSeit,i=S.P.findIndex((p,k)=>p.ki&&k!=h.von&&h.ant[k]==null);
+ if(i>=0&&t>(schnell?200:700)*(1+Object.keys(h.ant).length)){kiAntwort(S,i);teile();return}
+ if(S.P[h.von].ki&&(S.P.every((p,k)=>k==h.von||h.ant[k]!=null)||t>25000)&&t>1500){treibe=true;kiSchritt(S);teile()}},400);
 /* Computer ziehen sichtbar, Schritt fuer Schritt */
 let treibe=true,letzterSchritt=0,schnell=lese('schnell')=='1';
-setInterval(()=>{if(!S||(S.phase!='setup'&&S.phase!='spiel'))return;const d=dran(S);if(d<0||!S.P[d].ki)return;const j=Date.now();if(code&&!treibe&&j-letzte<6000+Math.max(0,seat())*1500)return;if(j-letzterSchritt<(schnell?160:laeuft?1250:850))return;letzterSchritt=j;treibe=true;const w=S.wart;kiSchritt(S);teile();if(w&&!schnell&&!ruhig)letzterSchritt+=2300},80);
+setInterval(()=>{if(!S||(S.phase!='setup'&&S.phase!='spiel'))return;const d=dran(S);if(d<0||!S.P[d].ki||(S.handel&&(!code||treibe||Date.now()-letzte<32000)))return;const j=Date.now();if(code&&!treibe&&j-letzte<6000+Math.max(0,seat())*1500)return;if(j-letzterSchritt<(schnell?160:laeuft?1250:850))return;letzterSchritt=j;treibe=true;const w=S.wart;kiSchritt(S);teile();if(w&&!schnell&&!ruhig)letzterSchritt+=2300},80);
 let hint,vorn,oben,mapFuer;
 function schild(x,y,o){const l=o.y.map((n,k)=>[n,k]).filter(a=>a[0]),b=l.length*33+8,g=sv('g',{transform:`translate(${x-b/2} ${y})`});g.append(sv('rect',{width:b,height:25,rx:6,fill:'#fff8e6',stroke:'#6b4a26','stroke-width':1.6}));
  l.forEach(([n,k],i)=>g.append(sv('use',{href:'#i'+WN[k],x:5+i*33,y:3.5,width:18,height:18}),sv('text',{x:24+i*33,y:18.5,'font-size':17,'font-weight':800,fill:'#2b2115'},n)));return g}
@@ -470,9 +501,11 @@ function malSeite(){const m=$('seite'),me=seat(),d=dran(S),dranich=me>=0&&d==me&
  const P=S.P[me];
  if(P&&S.phase=='spiel'){const w=el('div','waren');P.g.forEach((n,i)=>{const q=el('span');q.title=WN[i];q.append(icon(WN[i],28),' '+n);w.append(q)});m.append(w,el('div','preise','Hafenpreise: '+WN.map((x,i)=>x+' '+preis(S,i)).join(', ')))}
  if(code&&me<0){m.append(el('p','','Du schaust zu. Spielst du an einem neuen Gerät weiter? Dann sag, wer du bist:'));S.P.forEach((p,i)=>{if(!p.ki)m.append(knopf('bin'+i,'Ich bin '+p.name,()=>{ich=p.id;schreibe('id',ich);zeige()}))})}
+ else if(S.handel)malHandel(m,me);
  else if(!dranich){m.append(el('h2','',S.P[d].name+' ist am Zug'));if(S.P[d].ki)m.append(knopf('schnell',schnell?'Computer wieder langsam':'Computer schneller',()=>{schnell=!schnell;schreibe('schnell',schnell?1:0);zeige()}));if(code&&Date.now()-letzte>60000)m.append(knopf('ueber','Computer für '+S.P[d].name+' ziehen lassen',()=>{const v=S.P[d].ki;S.P[d].ki=true;let n=0;while(dran(S)==d&&n++<20)kiSchritt(S);if(!v)delete S.P[d].ki;treibe=true;teile()}))}
  else if(S.phase=='setup')m.append(el('h2','',P.name+', such dir einen Platz am Fluss'),el('p','',FIG[P.c].n+': '+FIG[P.c].k),el('p','','Weit oben ist das Land reicher, dafür brauchen die Boote länger zum Hafen.'));
  else if(S.wart)m.append(el('h2','',P.name+', wirf den Wetterwürfel'),el('p','','Er bestimmt das Wetter für alle in dieser Jahreszeit.'),knopf('wurf','Würfeln',()=>handle('wurf'),1));
+ else if(wahl&&wahl.art=='handel')malAngebot(m,P);
  else if(wahl&&SCHRITT[wahl.art]){const Q=SCHRITT[wahl.art],a=el('div','akt'+(Q.menge?' mengen':''));m.append(el('h2','',Q.t(P)));
   if(Q.menge){const mx=Q.menge(me);for(let n=1;n<=mx;n++)a.append(knopf('n'+n,String(n),()=>Q.f(n),n==mx,0,Q.k(n)))}
   else[0,1,2].forEach(w=>{const b=knopf('w'+w,Q.n(w,P,me),()=>Q.f(w),0,!Q.ok(w,P,me),Q.k(w,P,me));b.firstChild.prepend(icon(WN[w],26),' ');a.append(b)});
@@ -483,12 +516,22 @@ function malSeite(){const m=$('seite'),me=seat(),d=dran(S),dranich=me>=0&&d==me&
   const zeig=(art,t,kl)=>a.append(knopf(art,t,()=>{if(art=='damm'||art=='fest')return handle(art,-1);if(art=='kauf')return weiterW({art:'kaufw'});if(art=='sammeln')return weiterW({art:'sammw'});wahl={art};zeige();const z=ziele(S,me,art);fokus('o'+z[0])},0,!ziele(S,me,art).length,kl));
   zeig('boot','Boot schicken','Waren verkaufen');zeig('gruenden','Dorf gründen',ktext(KOSTEN.gruenden(S,me)));
   const auf=doerfer(S,me).filter(i=>S.orte[i].lvl<4).map(i=>S.orte[i].lvl);zeig('ausbauen','Dorf ausbauen',auf.length?ktext({m:[0,4,10,20][Math.min(...auf)]-(P.c==2?2:0),g:[0,1+Math.min(...auf),0]}):'Alles ausgebaut');
-  zeig('bruecke','Brücke bauen',ktext(KOSTEN.bruecke()));zeig('betrieb','Betrieb bauen',ktext(KOSTEN.betrieb()));zeig('sammeln','Waren sammeln','1 Ware, kostenlos');zeig('kauf','Am Hafen einkaufen','Für Münzen');zeig('fest','Dorffest feiern',P.fest==jahr(S)?'Nächstes Jahr wieder':ktext(KOSTEN.fest(S)));if(S.flut)zeig('damm','Am Damm helfen',ktext(KOSTEN.damm()));
+  zeig('bruecke','Brücke bauen',ktext(KOSTEN.bruecke()));zeig('betrieb','Betrieb bauen',ktext(KOSTEN.betrieb()));zeig('sammeln','Waren sammeln','1 Ware, kostenlos');zeig('kauf','Am Hafen einkaufen','Für Münzen');a.append(knopf('handel','Handel anbieten',()=>{const g=[0,1,2,3].reduce((b,w)=>stand(P,w)>stand(P,b)?w:b,0);wahl={art:'handel',g:{w:g,n:1},f:{w:g==1?2:1,n:1}};zeige();fokus('g'+g)},0,(S.hz||0)>2||![0,1,2,3].some(w=>stand(P,w)>0),(S.hz||0)>2?'Nächste Runde wieder':'Kostet keine Aktion'));zeig('fest','Dorffest feiern',P.fest==jahr(S)?'Nächstes Jahr wieder':ktext(KOSTEN.fest(S)));if(S.flut)zeig('damm','Am Damm helfen',ktext(KOSTEN.damm()));
   if(P.tn){const b=knopf('tier',TIER[P.t].n+' rufen',()=>handle('tier'),0,0,TIER[P.t].k);b.firstChild.prepend(tierBild(P.t,30),' ');a.append(b)}
   a.append(knopf('ende','Zug beenden',()=>handle('ende'),1));m.append(a)}
  const l=el('div');l.id='log';S.log.slice(-7).reverse().forEach(t=>l.append(el('p','',t)));m.append(l);
  const r=el('div','akt');r.append(knopf('ruhe','Animationen',()=>{ruhig=!ruhig;schreibe('ruhig',ruhig?1:0);setzeRuhe();zeige()},0,0,ruhig?'aus':'an'),knopf('hilfe','So geht’s',()=>$('hilfe').showModal()),knopf('ab','Verlassen',verlasse));const n=el('p');n.id='netz';m.append(r,n);
  if(dranich&&!wahl&&warDran!=S.v&&(!document.activeElement||document.activeElement==document.body)){warDran=S.v;setTimeout(()=>{if(document.activeElement==document.body)fokus(S.phase=='setup'?'o0':S.wart?'wurf':'boot')},0)}}
+function malAngebot(m,P){const teil=(k,titel,o,max)=>{m.append(el('h2','',titel));const a=el('div','akt mengen waehl');WA.forEach((n,w)=>{const b=knopf(k+w,'',()=>{const v=k=='g'?wahl.f:wahl.g;if(v.w==w)v.w=o.w;o.w=w;o.n=Math.max(1,Math.min(o.n,k=='g'?stand(P,w):9));wahl.g.n=Math.max(1,Math.min(wahl.g.n,stand(P,wahl.g.w)));zeige()},o.w==w,k=='g'&&stand(P,w)<1,n);b.setAttribute('aria-pressed',o.w==w);b.firstChild.append(icon(n,30));a.append(b)});m.append(a);
+  const z=el('div','stufe'),b=(kk,t,d)=>{const x=knopf(kk,t,()=>{o.n+=d;zeige();const e=document.querySelector('[data-k="'+kk+'"]');if(e.disabled)fokus(kk.slice(0,-1)+(kk.endsWith('-')?'+':'-'))},0,o.n+d<1||o.n+d>max(o.w));x.setAttribute('aria-label',d>0?'Mehr':'Weniger');return x};z.append(b(k+'-','−',-1),el('b','',text(o)),b(k+'+','+',1));m.append(z)};
+ teil('g','Du gibst',wahl.g,w=>Math.min(9,stand(P,w)));teil('f','Du möchtest',wahl.f,()=>9);const r=el('div','akt');r.append(knopf('raus','Allen anbieten',()=>handle('anbieten',{g:{...wahl.g},f:{...wahl.f}}),1,wahl.g.w==wahl.f.w||stand(P,wahl.g.w)<wahl.g.n),knopf('zur','Zurück',zurueck));m.append(r)}
+function malHandel(m,me){const h=S.handel,V=S.P[h.von],mein=code?me==h.von:!V.ki;m.append(el('h2','',mein&&code?'Dein Angebot an alle':V.name+' möchte handeln'));
+ const t=el('div','tausch');[[h.g,V.name+' gibt'],[h.f,'und möchte']].forEach(([a,b])=>{const d=el('div');d.append(el('small','',b),icon(WA[a.w],40),el('b','',text(a)));t.append(d)});m.append(t);const a=el('div','akt');
+ S.P.forEach((p,i)=>{if(i==h.von)return;const an=h.ant[i],darf=!p.ki&&an==null&&(code?i==me:true),kann=stand(p,h.f.w)>=h.f.n,z=el('div','antw');z.append(portrait(p.c,farbe(S,i),p.t,40),el('span','',p.name+(an==null?(darf?'':' überlegt …'):an?' nimmt an':' lehnt ab')));
+  if(an&&mein&&partner(S,i))z.append(knopf('mit'+i,'Handeln',()=>handle('handelmit',i),1));
+  if(darf){if(code&&meine&&meine.nr==h.nr)z.append(el('small','','Antwort gesendet'));else{const f=ja=>()=>{if(code){meine={nr:h.nr,ja};zeige()}else{antworte(S,i,ja);teile()}};z.append(knopf('ja'+i,'Annehmen',f(true),1,!kann),knopf('nein'+i,'Ablehnen',f(false)));if(!kann)z.append(el('small','','Dafür fehlen '+(h.f.n-stand(p,h.f.w))+' '+WA[h.f.w]))}}a.append(z)});
+ if(mein){const alle=S.P.every((p,i)=>i==h.von||h.ant[i]!=null),keiner=alle&&!S.P.some((p,i)=>partner(S,i));if(keiner)a.append(el('p','','Diesmal wollte niemand. Versuch es mit einem besseren Angebot.'));a.append(knopf('hweg',keiner?'Weiter':'Angebot zurückziehen',()=>handle('handelweg')))}
+ m.append(a)}
 let warDran=0;const ansehenAlt={};
 function spieler(p,i,t){const z=el('div','sp'),d=portrait(p.c,farbe(S,i),p.t,40);z.append(d,el('span','',p.name+(code&&p.id==ich?' (du)':'')));if(t){z.style.gridTemplateColumns='auto 1fr';const x=el('small','',t);x.style.gridColumn='2';z.append(x)}else z.append(el('b',ansehenAlt[p.id]!=null&&ansehenAlt[p.id]!=p.a?'puls':'',(ansehenAlt[p.id]=p.a,p.a||0)+' Ansehen'),el('span','',p.m+' Münzen'));return z}
 const weiterW=o=>{wahl=o;zeige();const l=[...document.querySelectorAll('.mengen .knopf')];if(l.length)l[l.length-1].focus();else fokus('w0')};
