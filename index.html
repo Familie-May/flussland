@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flussland</title>
+<meta name="color-scheme" content="only light">
 <style>
-:root{--boden:#a9cf7a;--boden2:#8fbb62;--tief:#133b45;--tief2:#1c4f5b;--hell:#f4f8f6;--matt:#b5cdd0;--gold:#ffd166}
+:root{color-scheme:only light;--boden:#a9cf7a;--boden2:#8fbb62;--tief:#133b45;--tief2:#1c4f5b;--hell:#f4f8f6;--matt:#b5cdd0;--gold:#ffd166}
 body.z1{--boden:#dfcb62;--boden2:#cbb347}body.z2{--boden:#d99550;--boden2:#c27c3a}body.z3{--boden:#e4edf1;--boden2:#c9d8df}
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -60,6 +61,7 @@ label{display:block;color:var(--matt);margin-bottom:4px}
 .waren.klein{font-size:18px;margin-top:-6px}.ziel{text-align:left;background:#28636f;border:0;border-left:5px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:16px;line-height:1.35}
 .titel{display:flex;flex-wrap:wrap;gap:6px}.titel span{font-size:14px;background:var(--tief2);border-left:5px solid var(--c);border-radius:6px;padding:3px 9px}
 #stumm,.musik{position:absolute;right:8px;top:8px;z-index:4;font-size:12px;padding:6px 9px;border:0;border-radius:8px;background:#0f2d35aa;color:#fff;opacity:.75}.musik.rand{top:42px}.musik.oben{font-size:15px;padding:9px 14px;opacity:1;background:var(--tief2)}.musik[aria-pressed=false]{background:#555c;}#stumm[aria-pressed=true]{background:#a32a1c;opacity:1}
+.version{color:var(--matt);font-size:15px}
 .puls{animation:puls .8s;display:inline-block}@keyframes puls{40%{transform:scale(1.35);color:var(--gold)}}
 .sp.dran .port{animation:huepf .7s ease-in-out infinite alternate}
 .knopf,.karte{transition:transform .12s,background .15s}.knopf:active,.karte:active{transform:scale(.96)}
@@ -131,6 +133,7 @@ dialog li{margin-bottom:8px}
 <button class="knopf haupt" id="hilfeZu">Verstanden</button></dialog>
 <script>
 'use strict';
+const VERSION='6.1';
 /* ---------- Regeln (ohne Anzeige) ---------- */
 const JZ=['Frühling','Sommer','Herbst','Winter'],WN=['Fisch','Korn','Holz'],BASIS=[5,6,7],runden=s=>(s.jahre||3)*4,BETRIEB=['Räucherei','Mühle','Sägewerk'],OHNE=['damm','kauf','sammeln','fest'];
 const FARBE=['#c8323c','#2846b0','#8a2f9b','#26282b','#d9791a','#0f8580'],FNAME=['Rot','Blau','Lila','Schwarz','Orange','Türkis'];
@@ -316,7 +319,7 @@ function zeige(){reagiere();const f=document.activeElement&&document.activeEleme
  const z=f&&document.querySelector('[data-k="'+f+'"]:not(:disabled)');if(z)z.focus({preventScroll:true})}
 function malStart(){const m=$('start');
  if(runde){m.textContent='';const n=el('input');n.maxLength=16;n.value=runde.name;n.dataset.k='nam';n.setAttribute('aria-label','Name');n.oninput=()=>runde.name=n.value;m.append(el('h1','','Spieler '+(runde.P.length+1)),n);auswahl(m,runde.w,runde.P.map(p=>p.f),zeige);const r=el('div','reihe');r.append(knopf('fertig','Fertig',()=>{runde.P.push({id:'l'+runde.P.length,name:runde.name.trim()||'Spieler '+(runde.P.length+1),...runde.w});weiterLokal()},1),knopf('ab','Abbrechen',()=>{runde=null;zeige()}));m.append(r);return}
- if(!S&&!code){const alt=$('nam')?$('nam').value:name;m.textContent='';m.append(el('h1','','Flussland'),el('p','','Gründe Dörfer am Fluss, schick Boote zum Hafen und komm gut durch den Winter. Für einen bis vier Spieler.'));
+ if(!S&&!code){const alt=$('nam')?$('nam').value:name;m.textContent='';m.append(el('h1','','Flussland'),el('p','version','Version '+VERSION),el('p','','Gründe Dörfer am Fluss, schick Boote zum Hafen und komm gut durch den Winter. Für einen bis vier Spieler.'));
   const l=el('label','','Dein Name');const i=el('input');i.id='nam';i.maxLength=16;i.value=alt;i.dataset.k='nam';i.oninput=()=>{name=i.value.trim();schreibe('name',name)};l.append(el('br'),i);const r0=el('div','reihe');r0.append(l);m.append(r0);auswahl(m,ich0,[],()=>{schreibe('figur',JSON.stringify(ich0));zeige()});
   if(!einladung){m.append(el('h2','','Spieldauer'));const r=el('div','reihe');[[3,'Kurz'],[6,'Normal'],[9,'Lang']].forEach(([j,t])=>{const b=el('button','karte'+(spielJahre==j?' an':''));b.type='button';b.dataset.k='j'+j;b.style.flex='0 1 170px';b.setAttribute('aria-pressed',spielJahre==j);const q=el('span');q.append(el('b','',t),el('small','',j+' Jahre'));b.append(q);b.onclick=()=>{spielJahre=j;schreibe('jahre',j);zeige()};r.append(b)});m.append(r)}
   if(einladung){m.append(el('h2','','Du bist eingeladen'));const r=el('div','reihe');r.append(knopf('mit','Mitspielen',()=>{const c=einladung;einladung='';beitritt(c)},1),knopf('abl','Lieber etwas anderes',()=>{einladung='';history.replaceState(null,'',location.href.split('#')[0]);zeige()}));m.append(r);return}
@@ -393,7 +396,7 @@ function malLand(z){rechneHoehe();const P=PAL[z],{h,d,n}=hoehe,roh=document.crea
  b.sort((p,q)=>p[0]-q[0]).forEach(([y,x,g,na,v,u])=>baum(c,x,y,na?g*1.15:g,na,na?P.nadel[v*20&1]:P.laub[Math.floor(u*997)%P.laub.length],z==3));
  hafen(c,z);
  // Licht: warm von links oben, sanft dunkler am Rand
- c.globalCompositeOperation='soft-light';let q=c.createRadialGradient(120,-60,60,300,150,1050);q.addColorStop(0,['rgba(255,244,190,.75)','rgba(255,232,150,.85)','rgba(255,206,130,.8)','rgba(235,244,255,.7)'][z]);q.addColorStop(.55,'rgba(255,240,210,.12)');q.addColorStop(1,'rgba(20,30,80,.55)');c.fillStyle=q;c.fillRect(BX,BY,BW,BH);c.globalCompositeOperation='source-over';return c0}
+ c.globalCompositeOperation='soft-light';let q=c.createRadialGradient(120,-60,60,300,150,1050);q.addColorStop(0,['rgba(255,244,190,.75)','rgba(255,232,150,.85)','rgba(255,206,130,.8)','rgba(235,244,255,.7)'][z]);q.addColorStop(.55,'rgba(255,240,210,.12)');q.addColorStop(1,'rgba(255,240,210,.06)');c.fillStyle=q;c.fillRect(BX,BY,BW,BH);c.globalCompositeOperation='screen';c.fillStyle=z==3?'rgba(255,255,255,.03)':'rgba(255,246,214,.07)';c.fillRect(BX,BY,BW,BH);c.globalCompositeOperation='source-over';return c0}
 function hausC(c,x,y,g,dach,schnee){const p=l=>l.map(([a,b])=>[x+a*g,y+b*g]);vieleck(c,'rgba(20,25,35,.3)',p([[2,1],[34,-4],[42,1],[12,7]]));vieleck(c,'#cdb48a',p([[16,0],[31,-5],[31,-19],[16,-14]]));vieleck(c,'#f1e2c3',p([[0,0],[0,-13],[8,-23],[16,-13],[16,0]]));vieleck(c,schnee?'#f3f7fa':dach,p([[8,-25],[23,-30],[33,-18],[17,-12]]));vieleck(c,'rgba(40,20,10,.55)',p([[8,-25],[-2,-13],[0,-11],[8,-21]]));vieleck(c,'#5a3b22',p([[5,0],[5,-8],[10,-8],[10,0]]));vieleck(c,'#ffe7a0',p([[20,-6],[24,-7.3],[24,-12],[20,-10.6]]))}
 function hafen(c,z){const y=flussY(900),s=z==3;for(const k of[-1,1]){const u=y+k*64;vieleck(c,'#6d4a2b',[[925,u-6],[1010,u-6],[1010,u+6],[925,u+6]]);c.fillStyle='#8d6238';for(let i=925;i<1010;i+=6)c.fillRect(i,u-6,4,11)}
  [[872,-52,1.25,'#8c4a33'],[838,-66,1.1,'#6f5a48'],[884,-92,1.2,'#8c4a33'],[846,-108,1,'#4f6473'],[888,150,1.2,'#6f5a48'],[850,166,1.05,'#8c4a33'],[894,192,1.1,'#4f6473']].forEach(([x,o,g,f])=>hausC(c,x,y+o+18,g,f,s));
@@ -445,7 +448,7 @@ let flocken=[],teile_=[],voegel=[],wolken=[],fische=[],naechsterFisch=0,raketen=
 const zf=(a,b)=>a+Math.random()*(b-a);
 function setzeRuhe(){document.documentElement.classList.toggle('ruhig',ruhig)}
 function streue(x,y,n,f,o={}){if(ruhig)return;for(let i=0;i<n;i++){const w=zf(0,6.28),v=zf(.3,1)*(o.v||60);teile_.push({x:x+zf(-1,1)*(o.b||8),y:y+zf(-1,1)*(o.h||4),vx:Math.cos(w)*v,vy:Math.sin(w)*v*(o.flach||1)-(o.hoch||0),g:o.g??90,r:zf(.5,1)*(o.r||4),f:Array.isArray(f)?f[i%f.length]:f,t:-(o.warte||0),d:zf(.7,1)*(o.d||1),wachs:o.wachs||0})}}
-function wolke(){const c=document.createElement('canvas');c.width=360;c.height=200;const x=c.getContext('2d');for(const[a,b,r]of[[110,110,90],[190,90,95],[260,115,80]]){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,'rgba(15,30,50,.30)');g.addColorStop(1,'rgba(15,30,50,0)');x.fillStyle=g;x.fillRect(0,0,360,200)}return c}
+function wolke(){const c=document.createElement('canvas');c.width=360;c.height=200;const x=c.getContext('2d');for(const[a,b,r]of[[110,110,90],[190,90,95],[260,115,80]]){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,'rgba(15,30,50,.11)');g.addColorStop(1,'rgba(15,30,50,0)');x.fillStyle=g;x.fillRect(0,0,360,200)}return c}
 let zuletzt=0;
 function bild(t){requestAnimationFrame(bild);const dt=Math.min(.05,(t-zuletzt)/1000||0);zuletzt=t;if(!S||!S.karte||$('spiel').hidden||!vorn)return;fahre(dt,t/1000);
  const c=$('wetter'),R=c.getBoundingClientRect(),w=Math.round(R.width),h=Math.round(R.height);if(c.width!=w||c.height!=h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);if(ruhig)return;
@@ -615,7 +618,7 @@ function malSeite(){const m=$('seite'),me=seat(),d=dran(S),dranich=me>=0&&d==me&
   if(P.tn){const b=knopf('tier',TIER[P.t].n+' rufen',()=>handle('tier'),0,0,TIER[P.t].k);b.firstChild.prepend(tierBild(P.t,30),' ');a.append(b)}
   a.append(knopf('ende','Zug beenden',()=>handle('ende'),1));m.append(a)}
  const l=el('div');l.id='log';S.log.slice(-7).reverse().forEach(t=>l.append(el('p','',t)));m.append(l);
- const r=el('div','akt');r.append(knopf('ruhe','Animationen',()=>{ruhig=!ruhig;schreibe('ruhig',ruhig?1:0);setzeRuhe();zeige()},0,0,ruhig?'aus':'an'),knopf('hilfe','So geht’s',()=>$('hilfe').showModal()),knopf('ab','Verlassen',verlasse));const n=el('p');n.id='netz';m.append(r,n);
+ const r=el('div','akt');r.append(knopf('ruhe','Animationen',()=>{ruhig=!ruhig;schreibe('ruhig',ruhig?1:0);setzeRuhe();zeige()},0,0,ruhig?'aus':'an'),knopf('hilfe','So geht’s',()=>$('hilfe').showModal()),knopf('ab','Verlassen',verlasse));const n=el('p');n.id='netz';m.append(r,n,el('p','version','Flussland, Version '+VERSION));
  if(dranich&&!wahl&&warDran!=S.v&&(!document.activeElement||document.activeElement==document.body)){warDran=S.v;setTimeout(()=>{if(document.activeElement==document.body)fokus(S.phase=='setup'?'o0':S.wart?'wurf':'boot')},0)}}
 function malAngebot(m,P){const teil=(k,titel,o,max)=>{m.append(el('h2','',titel));const a=el('div','akt mengen waehl');WA.forEach((n,w)=>{const b=knopf(k+w,'',()=>{const v=k=='g'?wahl.f:wahl.g;if(v.w==w)v.w=o.w;o.w=w;o.n=Math.max(1,Math.min(o.n,k=='g'?stand(P,w):9));wahl.g.n=Math.max(1,Math.min(wahl.g.n,stand(P,wahl.g.w)));zeige()},o.w==w,k=='g'&&stand(P,w)<1,n);b.setAttribute('aria-pressed',o.w==w);b.firstChild.append(icon(n,30));a.append(b)});m.append(a);
   const z=el('div','stufe'),b=(kk,t,d)=>{const x=knopf(kk,t,()=>{o.n+=d;zeige();const e=document.querySelector('[data-k="'+kk+'"]');if(e.disabled)fokus(kk.slice(0,-1)+(kk.endsWith('-')?'+':'-'))},0,o.n+d<1||o.n+d>max(o.w));x.setAttribute('aria-label',d>0?'Mehr':'Weniger');return x};z.append(b(k+'-','−',-1),el('b','',text(o)),b(k+'+','+',1));m.append(z)};
