@@ -134,6 +134,7 @@ dialog li{margin-bottom:8px}
 <div id="hinweis" role="status" hidden></div>
 <dialog id="bau"><div class="bauk2"><h2>Baumenü</h2><button class="knopf" id="bauZu" data-k="bauZu">Schließen</button></div><div id="bauL"></div></dialog>
 <dialog id="film" aria-label="Erklärfilm"><canvas id="fLein" width="640" height="360"></canvas><div id="fBalken" aria-hidden="true"></div><div class="fkopf"><h2 id="fTitel"></h2><span id="fNr"></span></div><p id="fSatz"></p><div class="fknopf"><button class="knopf" id="fZurueck" data-k="fZurueck">Zurück</button><button class="knopf" id="fPause" data-k="fPause">Pause</button><button class="knopf haupt" id="fWeiter" data-k="fWeiter">Weiter</button><button class="knopf" id="fTon" data-k="fTon"></button><button class="knopf" id="fZu" data-k="fZu">Schließen</button></div></dialog>
+<dialog id="appD"><h2>Flussland als App</h2><div id="appI"></div><button class="knopf" id="appZu" data-k="appZu">Schließen</button></dialog>
 <dialog id="hilfe"><h2>So geht’s</h2><ul>
 <li><b>Ziel:</b> Nach dem letzten Jahr gewinnt, wer das meiste Ansehen hat. Fünf Münzen zählen am Ende ein Ansehen.</li>
 <li><b>Ernte:</b> Frühling bringt Fisch, Sommer Korn, Herbst Holz. Die Zahlen am Ort zeigen, wie viel.</li>
@@ -163,7 +164,7 @@ dialog li{margin-bottom:8px}
 <button class="knopf haupt" id="hilfeZu">Verstanden</button></dialog>
 <script>
 'use strict';
-const VERSION='9';
+const VERSION='9.1';
 /* ---------- Regeln (ohne Anzeige) ---------- */
 const JZ=['Frühling','Sommer','Herbst','Winter'],WN=['Fisch','Korn','Holz'],BASIS=[5,6,7,8],runden=s=>(s.jahre||3)*4,BETRIEB=['Räucherei','Mühle','Sägewerk'],OHNE=['wegw','damm','kauf','sammeln','fest','aufstieg','forschung'];
 const FARBE=['#c8323c','#2846b0','#8a2f9b','#26282b','#d9791a','#0f8580'],FNAME=['Rot','Blau','Lila','Schwarz','Orange','Türkis'];
@@ -397,9 +398,19 @@ function malStart(){const m=$('start');
 let runde=null;
 /* Als App auf dem Handy, auf der Konsole einfach im Browser */
 let appFrage=null;const istApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,adresse=()=>location.host+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();appFrage=e});addEventListener('appinstalled',()=>{appFrage=null;hinweis('Flussland ist jetzt als App auf deinem Gerät.')});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();appFrage=e;if($('appD').open)appZeig()});addEventListener('appinstalled',()=>{appFrage=null;hinweis('Flussland ist jetzt als App auf deinem Gerät.')});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('flussland-sw.js').catch(()=>{});
-function malApp(m){if(/xbox|playstation/i.test(navigator.userAgent))return;m.append(el('h2','','Handy und Konsole'));if(!istApp()){const r=el('div','reihe');r.style.marginBottom='10px';r.append(knopf('app','Als App aufs Handy holen',async()=>{if(appFrage){const f=appFrage;appFrage=null;f.prompt();return}const d=$('appT');d.hidden=false}));m.append(r);const p=el('p','',/iphone|ipad|ipod/i.test(navigator.userAgent)?'Öffne diese Seite in Safari, tipp auf Teilen und dann auf „Zum Home-Bildschirm“.':'Öffne diese Seite in Chrome, tipp oben rechts auf die drei Punkte und dann auf „Zum Startbildschirm hinzufügen“ oder „App installieren“.');p.id='appT';p.hidden=true;m.append(p)}
+/* Das Fenster geht immer auf und sagt, was zu tun ist */
+const UA=navigator.userAgent,browserName=()=>/MiuiBrowser/i.test(UA)?'der Xiaomi-Browser':/SamsungBrowser/i.test(UA)?'der Samsung-Browser':/Firefox/i.test(UA)?'Firefox':/OPR\/|Opera/i.test(UA)?'Opera':/EdgA/i.test(UA)?'Edge':/; wv\)|FBAN|FBAV|Instagram/i.test(UA)?'ein Fenster in einer anderen App':'';
+function appZeig(meldung){const d=$('appI'),ios=/iphone|ipad|ipod/i.test(UA),fremd=browserName(),liste=l=>{const o=el('ol');l.forEach(x=>o.append(el('li','',x)));d.append(o)};d.textContent='';if(meldung)d.append(el('p','tipp',meldung));
+ if(ios){liste(['Öffne diese Seite in Safari.','Tipp unten auf Teilen.','Tipp auf „Zum Home-Bildschirm“.'])}
+ else{if(fremd&&/android/i.test(UA)){d.append(el('p','','Du bist gerade nicht in Chrome, das hier ist '+fremd+'. Am sichersten klappt es in Chrome.'));const a=el('a','knopf haupt','In Chrome öffnen');a.dataset.k='appC';a.style.cssText='display:inline-block;margin-bottom:14px;text-decoration:none';a.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';d.append(a)}
+  if(appFrage){const b=knopf('appJ','Jetzt installieren',async()=>{const f=appFrage;appFrage=null;b.disabled=true;try{await f.prompt();const w=await f.userChoice;appZeig(w.outcome=='accepted'?'Flussland wird installiert. Das dauert bis zu einer Minute. Danach findest du es auf dem Startbildschirm oder in der App-Übersicht.':'Du hast abgebrochen. So geht es auch von Hand:')}catch(e){appZeig('Der Browser hat die Installation nicht gestartet. So geht es von Hand:')}},1);b.style.marginBottom='14px';d.append(b,el('p','','Oder von Hand:'))}
+  else if(!meldung)d.append(el('p','','Der Browser bietet die Installation gerade nicht von selbst an. Vielleicht ist Flussland schon installiert: Such danach in der App-Übersicht. Sonst geht es von Hand:'));
+  liste(['Öffne diese Seite in Chrome.','Tipp oben rechts auf die drei Punkte.','Tipp auf „Zum Startbildschirm hinzufügen“ und dann auf „Installieren“.']);
+  if(/android/i.test(UA))d.append(el('p','klein3','Kommt kein Symbol? Auf Xiaomi-Handys braucht Chrome oft eine Erlaubnis: Einstellungen, Apps, Chrome, Berechtigungen, „Startbildschirm-Verknüpfungen“ erlauben.'))}
+ if(!$('appD').open)$('appD').showModal()}
+function malApp(m){if(/xbox|playstation/i.test(navigator.userAgent))return;m.append(el('h2','','Handy und Konsole'));if(!istApp()){const r=el('div','reihe');r.style.marginBottom='10px';r.append(knopf('app','Als App aufs Handy holen',()=>appZeig()));m.append(r)}
  m.append(el('p','klein3','Auf der Xbox: Öffne Microsoft Edge und gib '+adresse()+' ein. Du spielst mit dem Controller. Für ein Online-Spiel tippst du dort den Code ein.'))}
 function lokal(a,b){runde={a,b,P:[{id:'l0',name:name||'Spieler 1',...ich0}]};weiterLokal()}
 function weiterLokal(){const R=runde;if(R.P.length<R.a){const f=freieFarbe(R.P,-1);R.w={c:R.P.length,f,t:R.P.length%4};R.name='Spieler '+(R.P.length+1);zeige();fokus('c'+R.w.c);return}
@@ -879,7 +890,7 @@ $('fZurueck').onclick=()=>filmGeh(film.i-1);$('fWeiter').onclick=()=>filmGeh(fil
 $('fTon').onclick=()=>{film.ton=!film.ton;schreibe('filmton',film.ton?1:0);filmZeig();filmStimme()};$('fZu').onclick=filmZu;$('film').addEventListener('close',filmZu);document.querySelectorAll('.filmk').forEach(b=>b.onclick=e=>{e.stopPropagation();filmAn()});
 $('bauAuf').prepend(zeichen2('gruenden',20));$('bauAuf').onclick=()=>{malBau();$('bau').showModal()};
 $('bauZu').onclick=()=>$('bau').close();
-$('hilfeZu').onclick=()=>$('hilfe').close();
+$('appZu').onclick=()=>$('appD').close();$('hilfeZu').onclick=()=>$('hilfe').close();
 
 /* ---------- Controller und Pfeiltasten ---------- */
 function gehe(dx,dy){const w=$('hilfe').open?$('hilfe'):$('bau').open?$('bau'):$('film').open?$('film'):document,l=[...w.querySelectorAll('button:not(:disabled),input,.ort[tabindex]')].filter(e=>e.getClientRects().length),a=document.activeElement;
@@ -900,7 +911,7 @@ function pad(){const g=[...(navigator.getGamepads?navigator.getGamepads():[])].f
  if(g){const b=i=>g.buttons[i]&&g.buttons[i].pressed,x=g.axes[0]||0,y=g.axes[1]||0,r=b(14)||x<-.6?[-1,0]:b(15)||x>.6?[1,0]:b(12)||y<-.6?[0,-1]:b(13)||y>.6?[0,1]:null,t=performance.now();
   if(r){if(!alt.r||t>rep){gehe(...r);rep=t+(alt.r?160:380)}}alt.r=!!r;
   if(b(0)&&!alt.a){const a=document.activeElement;if(a&&a!=document.body)a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));else gehe(0,1)}alt.a=b(0);if(b(0)&&!ton)tonAn();
-  if(b(1)&&!alt.b){if($('hilfe').open)$('hilfe').close();else if($('bau').open)$('bau').close();else if($('film').open)filmZu();else zurueck()}alt.b=b(1);const q=performance.now();if(q-padZeit>90){padZeit=q;padFokus()}}
+  if(b(1)&&!alt.b){if($('appD').open)$('appD').close();else if($('hilfe').open)$('hilfe').close();else if($('bau').open)$('bau').close();else if($('film').open)filmZu();else zurueck()}alt.b=b(1);const q=performance.now();if(q-padZeit>90){padZeit=q;padFokus()}}
  requestAnimationFrame(pad)}
 requestAnimationFrame(pad);setzeRuhe();requestAnimationFrame(bild);
 function ausLink(){const h=location.hash.slice(1).toUpperCase();if(/^[A-Z2-9]{8}$/.test(h)&&h!=code){if(lese('raum')==h)beitritt(h);else{if(code)verlasse();einladung=h;history.replaceState(null,'','#'+h);zeige()}}}
